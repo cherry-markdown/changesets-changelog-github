@@ -179,3 +179,31 @@ test('preview release is explicitly labeled test data and contains all categorie
   ]);
   assert.ok(output.includes('当前版本仍保留 oldOption'));
 });
+
+test('CI release notes contain only the generated prerelease and a test-data notice', async () => {
+  const root = await mkdtemp(resolve(tmpdir(), 'changelog-release-notes-test-'));
+  try {
+    const dir = resolve(root, 'packages/changesets-changelog-github');
+    await mkdir(dir, { recursive: true });
+    const version = '0.12.0-test-123-1.0';
+    await writeFile(resolve(dir, 'package.json'), JSON.stringify({ name: 'fixture', version }));
+    const sample = await readFile(resolve(packageRoot, 'test/fixtures/all-categories.md'), 'utf8');
+    await writeFile(
+      resolve(dir, 'CHANGELOG.md'),
+      formatChangelog(sample.replaceAll('0.12.0-test.20261211.1', version), version) +
+        '## 0.11.0\n\n- previous release\n',
+    );
+    const output = execFileSync(process.execPath, [resolve(packageRoot, 'test/changeset-release-notes.mjs')], {
+      cwd: root,
+      encoding: 'utf8',
+    });
+    assert.equal(output.trim(), `tag=fixture@${version}`);
+    const notes = await readFile(resolve(root, 'test-release-notes.md'), 'utf8');
+    assert.ok(notes.startsWith('# 测试日志'));
+    assert.ok(notes.includes('均为模拟数据'));
+    assert.ok(!notes.includes('previous release'));
+    assert.equal([...notes.matchAll(/^### /gm)].length, 7);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
