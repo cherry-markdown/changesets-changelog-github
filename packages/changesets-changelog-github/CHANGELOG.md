@@ -1,5 +1,38 @@
 # @cherry-markdown/changesets-changelog-github
 
+## 0.1.0-test-48699692641-1.0
+
+### 💥 破坏性变更
+
+- feat!: 【测试日志·模拟】调整配置结构，请将旧配置迁移到 editor 字段。 [@RSS1102](https://github.com/RSS1102)([`52a1a69`](https://github.com/cherry-markdown/changesets-changelog-github/commit/52a1a69826579f1d5f09a1de2c72a3feaa7b81c4))
+
+### 📣 废弃通知
+
+- deprecate(api): 【测试日志·模拟】废弃 oldOption，请改用 newOption，计划在 0.13.0 移除。 [@RSS1102](https://github.com/RSS1102)([`52a1a69`](https://github.com/cherry-markdown/changesets-changelog-github/commit/52a1a69826579f1d5f09a1de2c72a3feaa7b81c4))
+
+  - 当前版本仍可使用 oldOption。
+  - 此迁移计划仅用于演示。
+
+### ✨ 新功能
+
+- feat(export): 【测试日志·模拟】新增 Markdown 导出选项。 [@RSS1102](https://github.com/RSS1102)([`52a1a69`](https://github.com/cherry-markdown/changesets-changelog-github/commit/52a1a69826579f1d5f09a1de2c72a3feaa7b81c4))
+
+### 🐛 Bug 修复
+
+- fix(editor): 【测试日志·模拟】修复光标恢复错误。 [@RSS1102](https://github.com/RSS1102)([`52a1a69`](https://github.com/cherry-markdown/changesets-changelog-github/commit/52a1a69826579f1d5f09a1de2c72a3feaa7b81c4))
+
+### ⚡ 性能优化
+
+- perf(parser): 【测试日志·模拟】减少重复解析。 [@RSS1102](https://github.com/RSS1102)([`52a1a69`](https://github.com/cherry-markdown/changesets-changelog-github/commit/52a1a69826579f1d5f09a1de2c72a3feaa7b81c4))
+
+### 📦 依赖更新
+
+- chore(deps): 【测试日志·模拟】更新示例依赖。 [@RSS1102](https://github.com/RSS1102)([`52a1a69`](https://github.com/cherry-markdown/changesets-changelog-github/commit/52a1a69826579f1d5f09a1de2c72a3feaa7b81c4))
+
+### 🛠️ 其他变更
+
+- chore(ci): 【测试日志·模拟】整理构建日志。 [@RSS1102](https://github.com/RSS1102)([`52a1a69`](https://github.com/cherry-markdown/changesets-changelog-github/commit/52a1a69826579f1d5f09a1de2c72a3feaa7b81c4))
+
 ## 0.0.1
 
 ### Patch Changes

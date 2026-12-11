@@ -1,0 +1,16 @@
+{
+  "mode": "pre",
+  "tag": "test-48699692641-1",
+  "initialVersions": {
+    "@cherry-markdown/changesets-changelog-github": "0.0.1"
+  },
+  "changesets": [
+    "test-log-breaking",
+    "test-log-deprecate",
+    "test-log-deps",
+    "test-log-feature",
+    "test-log-fix",
+    "test-log-other",
+    "test-log-perf"
+  ]
+}
