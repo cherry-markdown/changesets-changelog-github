@@ -25,12 +25,13 @@ jobs:
           npm install -g pnpm
           pnpm install
           pnpm run build
+          pnpm test
 
       - name: Check for changesets
         id: changesets
         uses: changesets/action@v1
         with:
-          version: npx @changesets/cli version
+          version: pnpm run version
           title: "chore: release"
           commit: "chore: release"
           publish: pnpm changeset tag

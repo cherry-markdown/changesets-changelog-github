@@ -55,7 +55,10 @@ const changelogFunctions: ChangelogFunctions = {
 			const commitPull= commitInfo.links?.pull ? `(${commitInfo.links?.pull})` : "";
 			const commitCommit= commitInfo.links?.commit ? `(${commitInfo.links?.commit})` : "";
 
-		return `- ${summary} ${commitUser}${commitPull}${commitCommit}`; 
+		const [firstLine, ...remainingLines] = summary.split('\n');
+		const details = remainingLines.map((line) => (line ? `  ${line}` : '')).join('\n');
+		const entry = `- ${firstLine} ${commitUser}${commitPull}${commitCommit}`;
+		return details ? `${entry}\n${details}` : entry;
   }
 };
 
