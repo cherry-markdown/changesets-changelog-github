@@ -24,6 +24,8 @@ assert.deepEqual(headings, [
   '📦 依赖更新',
   '🛠️ 其他变更',
 ]);
+const deprecation = entry.slice(entry.indexOf('### 📣 废弃通知'), entry.indexOf('### ✨ 新功能'));
+assert.ok(/当前版本仍(?:可使用|保留) oldOption/.test(deprecation), 'Deprecation details must stay with their entry');
 const notice =
   '# 测试日志 · 全部分类演示\n\n> 本页所有条目均为模拟数据，仅用于验证 Changesets 升版、日志分组和 CI 发布链路。API 变更、依赖更新和移除计划均为测试示例。\n';
 await writeFile('test-release-notes.md', `${notice}\n${entry}\n`);

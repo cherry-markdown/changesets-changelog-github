@@ -134,7 +134,7 @@ test('version CLI runs Changesets and formats only changed workspace packages', 
     await writeFile(resolve(root, '.changeset/feature.md'), '---\n"fixture-core": minor\n---\n\nfeat!: change API\n');
     await writeFile(
       resolve(root, '.changeset/deprecation.md'),
-      '---\n"fixture-core": patch\n---\n\ndeprecate: oldOption, use newOption\n',
+      '---\n"fixture-core": patch\n---\n\ndeprecate: oldOption, use newOption\n\n- Keep oldOption available.\n\n```md\n## nested heading\n```\n',
     );
     execFileSync('git', ['init', '-q'], { cwd: root });
     execFileSync('git', ['add', '.'], { cwd: root });
@@ -148,6 +148,9 @@ test('version CLI runs Changesets and formats only changed workspace packages', 
     assert.match(log, /## 0.12.0/);
     assert.match(log, /### 💥 破坏性变更/);
     assert.match(log, /### 📣 废弃通知/);
+    assert.ok(log.includes('  - Keep oldOption available.'));
+    assert.ok(log.includes('  ```md\n  ## nested heading\n  ```'));
+    assert.ok(!log.includes('### 🛠️ 其他变更'));
     assert.ok(log.includes('[@author](https://example.com/author)'));
     assert.ok(log.includes('[#1](https://example.com/pr)'));
     assert.ok(log.includes('[abc](https://example.com/commit)'));
