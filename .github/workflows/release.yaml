@@ -4,11 +4,10 @@ on:
   push:
     branches:
       - main
-      - rss1102/changelog-categories
 
 jobs:
   release:
-    if: github.repository == 'cherry-markdown/changesets-changelog-github' && github.ref == 'refs/heads/main'
+    if: github.repository == 'cherry-markdown/changesets-changelog-github'
     runs-on: ubuntu-latest
 
     steps:
@@ -47,56 +46,3 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-
-  test-release:
-    if: github.repository == 'cherry-markdown/changesets-changelog-github' && github.ref == 'refs/heads/rss1102/changelog-categories'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    concurrency:
-      group: changelog-test-release
-      cancel-in-progress: false
-    env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20.x
-      - run: corepack enable
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build && pnpm test
-      - name: Prepare simulated changesets
-        run: |
-          node --input-type=module <<'JS'
-          import { readdir, unlink } from 'node:fs/promises';
-          for (const name of await readdir('.changeset')) {
-            if (name.endsWith('.md') && name !== 'README.md' && !name.startsWith('test-log-')) {
-              await unlink(`.changeset/${name}`);
-            }
-          }
-          JS
-          pnpm exec changeset pre enter test-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Generate version and grouped changelog through Changesets
-        run: pnpm run version
-      - name: Generate test release notes
-        run: node packages/changesets-changelog-github/test/changeset-release-notes.mjs >> "$GITHUB_OUTPUT"
-        id: notes
-      - name: Commit generated version and create Changesets tag
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add .changeset packages/changesets-changelog-github/package.json packages/changesets-changelog-github/CHANGELOG.md pnpm-lock.yaml
-          git commit -m 'test: generated Changesets prerelease log [skip ci]'
-          pnpm exec changeset tag
-          git push origin "refs/tags/${{ steps.notes.outputs.tag }}"
-      - name: Publish test prerelease from generated changelog
-        env:
-          RELEASE_TAG: ${{ steps.notes.outputs.tag }}
-        run: |
-          gh release create "$RELEASE_TAG" --verify-tag --prerelease --latest=false \
-            --title '测试日志 · 全部七类演示（Changesets CI）' \
-            --notes-file test-release-notes.md

@@ -60,5 +60,3 @@ const grouped = formatChangelog(changelog, '0.12.0');
 ```
 
 Build and run the tests from the repository root with `pnpm build && pnpm test`.
-
-Generate a clearly labeled sample covering all seven categories with `pnpm --filter @cherry-markdown/changesets-changelog-github preview:release`. Its entries are simulated test data.
